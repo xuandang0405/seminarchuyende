@@ -1,0 +1,45 @@
+digraph activity {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.65", ranksep="0.48", splines=spline];
+node [fontname="Arial", fontsize=13, color="#1E3A8A", fillcolor="#F8FAFC", style="rounded,filled", shape=box, margin="0.16,0.11", penwidth=2.2];
+edge [fontname="Arial Bold", fontsize=11, color="#1E40AF", penwidth=2.2, arrowsize=1.15, weight=30];
+start [group=main,shape=circle, label="", style=filled, fillcolor="#1E3A8A", color="#1E3A8A", width=0.22, height=0.22];
+finish [group=main,shape=doublecircle,label="",style=filled,fillcolor="#1E3A8A", color="#1E3A8A", penwidth=2.5, width=0.22, height=0.22];
+b1 [group=main,label="B1 Tác nhân: Mở danh sách\nthông báo."];
+s1 [group=main,label="B1 TourVoice: Xác minh phiên\nvà lấy thông báo theo ID chủ\nsạp."];
+E1q [group=main,label="E1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b1 -> E1q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E1 [group=branch,label="E1: Phiên hết hạn Yêu cầu đăng\nnhập lại; không trả danh sách.\nKết thúc.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E1q;E1;}
+E1q -> E1 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+end_E1 [group=branch, shape=doublecircle, label="", style=filled, fillcolor="#DC2626", color="#DC2626", width=0.18, height=0.18];
+E1 -> end_E1 [label="Kết thúc", color="#DC2626", fontcolor="#DC2626", penwidth=2.2];
+{rank=same;E1;end_E1;}
+// next_negative E1q
+A1q [group=main,label="A1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+E1q -> A1q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2] [label="Không"];
+A1 [group=branch,label="A1: Chưa có thông báo Hiển thị\ndanh sách trống. Kết thúc lần\nxem.",shape=box,style="rounded,filled",fillcolor="#FFFBEB",color="#D97706",penwidth=2.2];
+{rank=same;A1q;A1;}
+A1q -> A1 [label="Có",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+end_A1 [group=branch, shape=doublecircle, label="", style=filled, fillcolor="#D97706", color="#D97706", width=0.18, height=0.18];
+A1 -> end_A1 [label="Kết thúc", color="#D97706", fontcolor="#D97706", penwidth=2.2];
+{rank=same;A1;end_A1;}
+// next_negative A1q
+A1q -> s1 [label="Không",color="#D97706",fontcolor="#D97706",penwidth=2.2];
+s1 -> b2;
+b2 [group=main,label="B2 Tác nhân: Đọc nội dung một\nthông báo."];
+s2 [group=main,label="B2 TourVoice: Hiển thị nội\ndung/thời điểm/trạng thái đã\ncó; không trả thông báo tài\nkhoản khác."];
+b2 -> s2;
+s2 -> b3;
+b3 [group=main,label="B3 Tác nhân: Giữ trang mở hoặc\ntải lại."];
+s3 [group=main,label="B3 TourVoice: Làm mới danh\nsách theo cơ chế của web khi\ntrang hoạt động và có mạng."];
+b3 -> s3;
+E2q [group=main,label="E2?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+s3 -> E2q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 [group=branch,label="E2: Mất mạng Giữ/báo trạng\nthái dữ liệu hiện có; không\nkhẳng định đã cập nhật. Cho\nthử lại B1.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E2q;E2;}
+E2q -> E2 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 -> b1 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+// next_negative E2q
+E2q -> finish [label="Không",color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+start -> b1;
+}

@@ -1,0 +1,54 @@
+digraph activity {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.65", ranksep="0.48", splines=spline];
+node [fontname="Arial", fontsize=13, color="#1E3A8A", fillcolor="#F8FAFC", style="rounded,filled", shape=box, margin="0.16,0.11", penwidth=2.2];
+edge [fontname="Arial Bold", fontsize=11, color="#1E40AF", penwidth=2.2, arrowsize=1.15, weight=30];
+start [group=main,shape=circle, label="", style=filled, fillcolor="#1E3A8A", color="#1E3A8A", width=0.22, height=0.22];
+finish [group=main,shape=doublecircle,label="",style=filled,fillcolor="#1E3A8A", color="#1E3A8A", penwidth=2.5, width=0.22, height=0.22];
+b1 [group=main,label="B1 Tác nhân: Mở danh sách địa\nđiểm của sạp."];
+s1 [group=main,label="B1 TourVoice: Backend xác minh\ntài khoản/trạng thái và lọc\nđịa điểm theo chủ sạp."];
+E1q [group=main,label="E1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b1 -> E1q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E1 [group=branch,label="E1: Cơ sở chưa được duyệt Chặn\nchức năng và hướng dẫn xem\ntrạng thái CN09. Kết thúc.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E1q;E1;}
+E1q -> E1 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+end_E1 [group=branch, shape=doublecircle, label="", style=filled, fillcolor="#DC2626", color="#DC2626", width=0.18, height=0.18];
+E1 -> end_E1 [label="Kết thúc", color="#DC2626", fontcolor="#DC2626", penwidth=2.2];
+{rank=same;E1;end_E1;}
+// next_negative E1q
+A1q [group=main,label="A1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+E1q -> A1q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2] [label="Không"];
+A1 [group=branch,label="A1: Chưa có địa điểm được giao\nHiển thị danh sách trống có\ngiải thích. Kết thúc lần xem.",shape=box,style="rounded,filled",fillcolor="#FFFBEB",color="#D97706",penwidth=2.2];
+{rank=same;A1q;A1;}
+A1q -> A1 [label="Có",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+end_A1 [group=branch, shape=doublecircle, label="", style=filled, fillcolor="#D97706", color="#D97706", width=0.18, height=0.18];
+A1 -> end_A1 [label="Kết thúc", color="#D97706", fontcolor="#D97706", penwidth=2.2];
+{rank=same;A1;end_A1;}
+// next_negative A1q
+A1q -> s1 [label="Không",color="#D97706",fontcolor="#D97706",penwidth=2.2];
+s1 -> b2;
+b2 [group=main,label="B2 Tác nhân: Chọn một địa\nđiểm."];
+s2 [group=main,label="B2 TourVoice: Hiển thị dữ liệu\nthuộc phạm vi quản lý."];
+E2q [group=main,label="E2?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b2 -> E2q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 [group=branch,label="E2: Địa điểm không thuộc sạp\nKhông trả dữ liệu ngoài phạm\nvi. Quay lại B1.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E2q;E2;}
+E2q -> E2 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 -> b1 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+// next_negative E2q
+E2q -> s2 [label="Không",color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+s2 -> b3;
+b3 [group=main,label="B3 Tác nhân: Đọc thông tin\nhoặc chọn đề xuất chỉnh sửa."];
+s3 [group=main,label="B3 TourVoice: Giữ nguyên nội\ndung; chỉ mở CN11 khi người\ndùng yêu cầu đề xuất."];
+A2q [group=main,label="A2?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b3 -> A2q [color="#D97706",fontcolor="#D97706",penwidth=2.2];
+A2 [group=branch,label="A2: Chọn đề xuất sửa Chuyển\nthông tin địa điểm sang bản\nnháp CN11. Tiếp tục theo CN11.",shape=box,style="rounded,filled",fillcolor="#FFFBEB",color="#D97706",penwidth=2.2];
+{rank=same;A2q;A2;}
+A2q -> A2 [label="Có",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+end_A2 [group=branch, shape=doublecircle, label="", style=filled, fillcolor="#D97706", color="#D97706", width=0.18, height=0.18];
+A2 -> end_A2 [label="Kết thúc", color="#D97706", fontcolor="#D97706", penwidth=2.2];
+{rank=same;A2;end_A2;}
+// next_negative A2q
+A2q -> s3 [label="Không",color="#D97706",fontcolor="#D97706",penwidth=2.2];
+s3 -> finish;
+start -> b1;
+}

@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam monochrome true
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 25
+skinparam BoxPadding 18
+skinparam messageMargin 12
+skinparam noteMargin 10
+hide footbox
+
+actor "Chủ sạp" as U
+box "TourVoice Web App" #FFFFFF
+boundary "Giao diện Web" as W
+control "Backend / Service" as S
+database "MongoDB" as D
+end box
+autonumber
+U -> W: B1 Nhập email, mật khẩu, tên và thông tin cơ sở.
+U -> W: B1 Nhập thông tin tài khoản / cơ sở
+W -> S: B2 Đăng ký chủ sạp công khai
+S -> S: Kiểm tra dữ liệu và email trùng
+alt Hợp lệ
+S -> D: Lưu tài khoản / hồ sơ pending
+D --> S: Kết quả đăng ký
+S --> W: Hồ sơ được tiếp nhận
+else Dữ liệu không hợp lệ
+S --> W: E1 Từ chối và yêu cầu sửa
+end
+ref over U,W,S: CN24 Đăng nhập để theo dõi hồ sơ
+U -> W: B3 Xem trạng thái đăng ký
+W -> S: Đọc hồ sơ của tài khoản hiện tại
+S -> D: Lấy trạng thái hồ sơ thuộc tài khoản
+D --> S: Pending / approved / rejected
+S --> W: B4 Trạng thái và phản hồi
+W --> U: Hiển thị kết quả và phạm vi quyền
+@enduml

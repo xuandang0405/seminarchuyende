@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam monochrome true
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 25
+skinparam BoxPadding 18
+skinparam messageMargin 12
+skinparam noteMargin 10
+hide footbox
+
+actor "Chủ sạp" as U
+box "TourVoice Web App" #FFFFFF
+boundary "Giao diện Web" as W
+control "Backend / Service" as S
+database "MongoDB" as D
+end box
+autonumber
+U -> W: B1 Mở danh sách địa điểm của sạp.
+W -> S: B1 Đọc dữ liệu của chức năng
+S -> S: Xác minh phiên, vai trò và phạm vi
+alt Không đủ quyền / phiên không hợp lệ
+S --> W: E1 Từ chối truy cập
+W --> U: Yêu cầu xác thực phù hợp
+else Được phép
+S -> D: Đọc / tổng hợp đúng phạm vi của vai trò
+D --> S: Dữ liệu hiện hành hoặc danh sách trống
+S --> W: Kết quả theo phạm vi
+U -> W: B2 Xem kết quả đã tải
+W --> U: Hiển thị đúng dữ liệu và đơn vị
+opt Trang hoạt động, có mạng và cần làm mới
+loop Theo cơ chế hiện hành
+W -> S: Yêu cầu snapshot / làm mới
+S -> D: Đọc / tổng hợp đúng phạm vi
+D --> S: Dữ liệu mới
+S --> W: Kết quả thực tế
+end
+end
+end
+opt Chọn đề xuất sửa
+ref over U,W: CN11 khi chủ sạp yêu cầu
+end
+@enduml
