@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam monochrome true
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 25
+skinparam BoxPadding 18
+skinparam messageMargin 12
+skinparam noteMargin 10
+hide footbox
+
+actor "Du khách" as U
+box "TourVoice Web App" #FFFFFF
+boundary "Giao diện Web" as W
+control "Backend / Service" as S
+database "MongoDB" as D
+end box
+participant "Bản đồ và định vị" as map
+autonumber
+U -> W: B1 Mở danh sách tour.
+W -> S: B1 Yêu cầu dữ liệu / mở nghiệp vụ
+S -> S: Kiểm tra phiên, vai trò và phạm vi
+S -> D: Đọc dữ liệu đúng phạm vi
+D --> S: Dữ liệu hiện hành
+S --> W: Dữ liệu cho biểu mẫu / danh sách
+U -> W: B2 Chọn một tour.
+opt Cần tài sản nền bản đồ online
+W -> map: Tải nền để hiển thị các điểm tour
+map --> W: Tài sản nền hoặc lỗi
+end
+W -> S: Thực hiện thao tác đã chọn
+S -> S: Kiểm tra điều kiện và dữ liệu hiện hành
+alt Không hợp lệ / ngoài quyền
+S --> W: E Trả lỗi; không thực hiện thao tác trái quyền
+W --> U: Thông báo và hướng xử lý theo đặc tả
+else Đủ điều kiện
+S -> D: Đọc / tổng hợp đúng phạm vi
+D --> S: Kết quả thực tế
+S --> W: Khách biết thông tin và thứ tự điểm dừng của tour; xem tour không tự cấp quyền nghe trả phí.
+W --> U: Hiển thị kết quả / trạng thái
+end
+@enduml

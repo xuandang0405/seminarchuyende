@@ -1,0 +1,52 @@
+digraph activity {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.65", ranksep="0.48", splines=spline];
+node [fontname="Arial", fontsize=13, color="#1E3A8A", fillcolor="#F8FAFC", style="rounded,filled", shape=box, margin="0.16,0.11", penwidth=2.2];
+edge [fontname="Arial Bold", fontsize=11, color="#1E40AF", penwidth=2.2, arrowsize=1.15, weight=30];
+start [group=main,shape=circle, label="", style=filled, fillcolor="#1E3A8A", color="#1E3A8A", width=0.22, height=0.22];
+finish [group=main,shape=doublecircle,label="",style=filled,fillcolor="#1E3A8A", color="#1E3A8A", penwidth=2.5, width=0.22, height=0.22];
+b1 [group=main,label="B1 Tác nhân: Chọn điểm đến và\nyêu cầu chỉ đường."];
+s1 [group=main,label="B1 TourVoice: Xác định điểm\nđến và đề nghị dùng vị trí\nhiện tại hoặc chọn điểm xuất\nphát."];
+b1 -> s1;
+s1 -> b2;
+b2 [group=main,label="B2 Tác nhân: Cho phép GPS hoặc\nchọn điểm xuất phát trên bản\nđồ."];
+s2 [group=main,label="B2 TourVoice: Kiểm tra tọa độ\nvà chất lượng vị trí; không\nthay bằng vị trí mẫu."];
+E1q [group=main,label="E1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b2 -> E1q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E1 [group=branch,label="E1: Đã có tọa độ nhưng tọa độ\nsai hoặc sai số GPS chưa phù\nhợp Thông báo, cho thử GPS lại\nhoặc chọn thủ công. Quay lại\nB2.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E1q;E1;}
+E1q -> E1 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E1 -> b2 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+// next_negative E1q
+A1q [group=main,label="A1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+E1q -> A1q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2] [label="Không"];
+A1 [group=branch,label="A1: Từ chối hoặc chưa lấy được\nGPS Khách chọn điểm xuất phát\nthủ công hợp lệ. Tiếp tục B3.",shape=box,style="rounded,filled",fillcolor="#FFFBEB",color="#D97706",penwidth=2.2];
+{rank=same;A1q;A1;}
+A1q -> A1 [label="Có",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+A1 -> b3 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+// next_negative A1q
+A1q -> s2 [label="Không",color="#D97706",fontcolor="#D97706",penwidth=2.2];
+s2 -> b3;
+b3 [group=main,label="B3 Tác nhân: Xác nhận hai đầu\ntuyến."];
+s3 [group=main,label="B3 TourVoice: Gọi dịch vụ định\ntuyến với tọa độ hợp lệ và\nnhận lộ trình/khoảng cách."];
+b3 -> s3;
+E2q [group=main,label="E2?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+s3 -> E2q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 [group=branch,label="E2: Mất mạng, hết thời gian\nhoặc không có tuyến Báo chưa\ntìm được đường; không báo\ntuyến thành công. Kết thúc lần\ntìm; có thể thử lại B3.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E2q;E2;}
+E2q -> E2 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 -> b3 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+// next_negative E2q
+E2q -> b4 [label="Không",color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+b4 [group=main,label="B4 Tác nhân: Xem tuyến hoặc\nthay đổi điểm xuất phát."];
+s4 [group=main,label="B4 TourVoice: Vẽ tuyến; khi\nthay đổi thì tính lại theo yêu\ncầu mới."];
+A2q [group=main,label="A2?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b4 -> A2q [color="#D97706",fontcolor="#D97706",penwidth=2.2];
+A2 [group=branch,label="A2: Đổi điểm xuất phát Bỏ kết\nquả cũ khỏi ngữ cảnh mới và\nyêu cầu tính lại. Quay lại B2.",shape=box,style="rounded,filled",fillcolor="#FFFBEB",color="#D97706",penwidth=2.2];
+{rank=same;A2q;A2;}
+A2q -> A2 [label="Có",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+A2 -> b2 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+// next_negative A2q
+A2q -> s4 [label="Không",color="#D97706",fontcolor="#D97706",penwidth=2.2];
+s4 -> finish;
+start -> b1;
+}

@@ -1,0 +1,44 @@
+﻿TOURVOICE QUẬN 4 · PHẦN 3
+Tìm đường và xem lộ trình
+Phạm vi phụ trách gồm 2 trong 24 chức năng đã chốt.
+
+CÁCH MỞ GÓI
+Giải nén rồi mở thư mục TourVoice. Các đường dẫn trong tài liệu tính từ thư mục này.
+Mỗi chức năng có đặc tả tại docs/usecases-24 và bộ sơ đồ Use Case, Activity, Sequence tại docs/diagrams/usecases-24.
+Các gói giữ cấu trúc của cùng một ứng dụng. Để chạy bản đóng gói, giải nén đủ bốn ZIP vào cùng một thư mục mới.
+Một số tệp dùng chung có bản sao giống hệt nhau ở các ZIP. Có thể chọn ghi đè khi giải nén chung.
+Gói có cấu hình mẫu. Dùng README.md ở thư mục gốc để cài phụ thuộc và cấu hình môi trường chạy.
+
+Phần này có các tệp dùng riêng và mã dùng chung cần đọc. Chỉ trình bày các mã CN ghi bên dưới.
+
+CHỨC NĂNG VÀ VỊ TRÍ MÃ NGUỒN
+
+CN02 Tìm đường đến địa điểm
+  Vai trò · Du khách
+  Màn hình · /client
+  Giao diện · frontend/src/pages/tourist/TouristMap.tsx:620
+  Backend · backend/app/api/v1/endpoints/routes.py:33
+  Cách thử · Chọn một địa điểm rồi yêu cầu chỉ đường. Thử chọn điểm xuất phát trên bản đồ khi máy chưa cấp GPS.
+  Đặc tả · docs/usecases-24/CN02.md
+
+CN03 Xem tour và lộ trình
+  Vai trò · Du khách
+  Màn hình · /client
+  Giao diện · frontend/src/pages/tourist/TouristMap.tsx:648
+  Backend · backend/app/services/routing_service.py:153
+  Cách thử · Mở danh sách tour, chọn một tour và xem các điểm dừng theo thứ tự.
+  Đặc tả · docs/usecases-24/CN03.md
+
+DANH SÁCH TỆP DÙNG CHUNG
+backend/app/api/v1/endpoints/map.py
+backend/app/api/v1/endpoints/tours.py
+backend/app/repositories/tour_repo.py
+backend/app/schemas/tour.py
+backend/app/services/geo_service.py
+backend/app/services/tour_service.py
+frontend/src/pages/tourist/TouristLeaflet.tsx
+frontend/src/pages/tourist/TouristMap.tsx
+frontend/src/services/apiClient.ts
+frontend/src/services/geolocation.ts
+frontend/src/services/publicCatalog.ts
+frontend/src/services/tourService.ts

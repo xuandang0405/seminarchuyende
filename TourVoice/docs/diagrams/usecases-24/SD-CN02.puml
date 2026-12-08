@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam monochrome true
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 25
+skinparam BoxPadding 18
+skinparam messageMargin 12
+skinparam noteMargin 10
+hide footbox
+
+actor "Du khách" as U
+box "TourVoice Web App" #FFFFFF
+boundary "Giao diện Web" as W
+control "Backend / Service" as S
+end box
+participant "Bản đồ và định vị" as map
+autonumber
+U -> W: B1 Chọn điểm đến và yêu cầu chỉ đường.
+W -> map: B2 Xin vị trí trình duyệt
+alt Có vị trí phù hợp
+map --> W: Tọa độ và sai số
+else Chọn thủ công / GPS không khả dụng
+U -> W: B2 Chọn điểm xuất phát
+end
+W -> S: B3 Yêu cầu tuyến từ hai đầu hợp lệ
+S -> map: Gọi dịch vụ định tuyến
+alt Có tuyến hợp lệ
+map --> S: Lộ trình / khoảng cách
+S --> W: Dữ liệu tuyến
+W --> U: B4 Hiển thị tuyến
+else Lỗi mạng / không có tuyến
+map --> S: Lỗi hoặc không có kết quả
+S --> W: Trạng thái chưa tìm được đường
+W --> U: E2 Thử lại hoặc đổi điểm xuất phát
+end
+@enduml

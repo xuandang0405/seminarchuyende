@@ -1,0 +1,52 @@
+digraph activity {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.65", ranksep="0.48", splines=spline];
+node [fontname="Arial", fontsize=13, color="#1E3A8A", fillcolor="#F8FAFC", style="rounded,filled", shape=box, margin="0.16,0.11", penwidth=2.2];
+edge [fontname="Arial Bold", fontsize=11, color="#1E40AF", penwidth=2.2, arrowsize=1.15, weight=30];
+start [group=main,shape=circle, label="", style=filled, fillcolor="#1E3A8A", color="#1E3A8A", width=0.22, height=0.22];
+finish [group=main,shape=doublecircle,label="",style=filled,fillcolor="#1E3A8A", color="#1E3A8A", penwidth=2.5, width=0.22, height=0.22];
+b1 [group=main,label="B1 Tác nhân: Mở danh sách\ntour."];
+s1 [group=main,label="B1 TourVoice: Tải các tour\nđược công bố, giá và thông tin\ntruy cập phù hợp."];
+A1q [group=main,label="A1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b1 -> A1q [color="#D97706",fontcolor="#D97706",penwidth=2.2];
+A1 [group=branch,label="A1: Mở QR tour hợp lệ Chọn\ntrực tiếp tour đích. Tiếp tục\nB2.",shape=box,style="rounded,filled",fillcolor="#FFFBEB",color="#D97706",penwidth=2.2];
+{rank=same;A1q;A1;}
+A1q -> A1 [label="Có",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+A1 -> b2 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+// next_negative A1q
+A1q -> s1 [label="Không",color="#D97706",fontcolor="#D97706",penwidth=2.2];
+s1 -> b2;
+b2 [group=main,label="B2 Tác nhân: Chọn một tour."];
+s2 [group=main,label="B2 TourVoice: Hiển thị mô tả,\nđiểm dừng, thứ tự và trạng\nthái quyền của phiên khách."];
+E1q [group=main,label="E1?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b2 -> E1q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E1 [group=branch,label="E1: Tour không tồn tại hoặc\nkhông công khai Không mở chi\ntiết ngoài phạm vi công khai.\nTrở lại B1.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E1q;E1;}
+E1q -> E1 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E1 -> b1 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+// next_negative E1q
+A2q [group=main,label="A2?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+E1q -> A2q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2] [label="Không"];
+A2 [group=branch,label="A2: Tour có gói offline phù\nhợp Dùng nội dung trong gói và\nthể hiện trạng thái offline.\nTiếp tục B3.",shape=box,style="rounded,filled",fillcolor="#FFFBEB",color="#D97706",penwidth=2.2];
+{rank=same;A2q;A2;}
+A2q -> A2 [label="Có",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+A2 -> b3 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#D97706",fontcolor="#D97706",penwidth=2.2];
+// next_negative A2q
+A2q -> s2 [label="Không",color="#D97706",fontcolor="#D97706",penwidth=2.2];
+s2 -> b3;
+b3 [group=main,label="B3 Tác nhân: Chọn xem lộ trình\nhoặc một điểm dừng."];
+s3 [group=main,label="B3 TourVoice: Hiển thị vị trí\nvà thứ tự điểm trên bản đồ; mở\nthông tin điểm được chọn."];
+E2q [group=main,label="E2?",shape=diamond,style=filled,fillcolor="#FEF3C7",color="#D97706",penwidth=2.2];
+b3 -> E2q [color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 [group=branch,label="E2: Điểm dừng không còn khả\ndụng Thông báo dữ liệu thiếu;\nkhông vẽ sai điểm. Ở B2 để\nchọn lại.",shape=box,style="rounded,filled",fillcolor="#FEF2F2",color="#DC2626",penwidth=2.2];
+{rank=same;E2q;E2;}
+E2q -> E2 [label="Có",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+E2 -> b2 [label="Tiếp tục / thử lại",constraint=false,weight=0,color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+// next_negative E2q
+E2q -> s3 [label="Không",color="#DC2626",fontcolor="#DC2626",penwidth=2.2];
+s3 -> b4;
+b4 [group=main,label="B4 Tác nhân: Quay lại danh\nsách hoặc tiếp tục nghe/mua."];
+s4 [group=main,label="B4 TourVoice: Giữ tour đang\nchọn; chỉ chuyển sang\nCN04/CN05 khi khách yêu cầu."];
+b4 -> s4;
+s4 -> finish;
+start -> b1;
+}
